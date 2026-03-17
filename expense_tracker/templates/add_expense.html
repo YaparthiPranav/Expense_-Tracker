@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Add Expense</title>
+
+<style>
+
+/* GLOBAL */
+
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+background:#0f172a;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+color:#e2e8f0;
+}
+
+/* CARD FORM */
+
+.card{
+background:#020617;
+padding:35px;
+width:360px;
+border-radius:12px;
+box-shadow:0 15px 35px rgba(0,0,0,0.6);
+animation:fadeUp 0.7s ease;
+}
+
+/* TITLE */
+
+h2{
+text-align:center;
+margin-bottom:25px;
+color:#89e2fb;
+}
+
+/* LABEL */
+
+label{
+font-size:14px;
+color:#94a3b8;
+}
+
+/* INPUTS */
+
+input{
+width:100%;
+padding:12px;
+margin:8px 0 18px 0;
+border:none;
+border-radius:6px;
+background:#000000;
+color:rgb(236, 236, 236);
+outline:none;
+transition:0.2s;
+}
+
+input:focus{
+box-shadow:0 0 0 2px #38bdf8;
+}
+
+/* BUTTON */
+
+button{
+width:100%;
+padding:12px;
+background:#2563eb;
+border:none;
+border-radius:6px;
+color:white;
+font-weight:bold;
+cursor:pointer;
+transition:0.25s;
+}
+
+button:hover{
+background:#1d4ed8;
+transform:translateY(-2px);
+box-shadow:0 6px 15px rgba(0,0,0,0.5);
+}
+
+/* BACK LINK */
+
+.back{
+display:block;
+text-align:center;
+margin-top:15px;
+color:#38bdf8;
+text-decoration:none;
+}
+
+/* ANIMATION */
+
+@keyframes fadeUp{
+from{
+opacity:0;
+transform:translateY(30px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h2>Add Expense</h2>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<label for="title">Title</label>
+<input id="title" type="text" name="title" required>
+
+<label for="amount">Amount</label>
+<input id="amount" type="number" name="amount" required>
+
+<label for="category">Category</label>
+<input id="category" type="text" name="category" required>
+
+<label for="date">Date</label>
+<input id="date" type="date" name="date" required>
+
+<button type="submit">Save Expense</button>
+
+</form>
+
+<a class="back" href="/dashboard/">← Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login</title>
+
+<style>
+
+/* BACKGROUND */
+
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+background:#0f172a;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+color:white;
+overflow:hidden;
+}
+
+/* ANIMATED BACKGROUND GLOW */
+
+body::before{
+content:"";
+position:absolute;
+width:500px;
+height:500px;
+background:radial-gradient(circle,#38bdf8,transparent);
+top:-100px;
+left:-100px;
+filter:blur(120px);
+animation:moveGlow 10s infinite alternate;
+}
+
+body::after{
+content:"";
+position:absolute;
+width:500px;
+height:500px;
+background:radial-gradient(circle,#6366f1,transparent);
+bottom:-100px;
+right:-100px;
+filter:blur(120px);
+animation:moveGlow2 12s infinite alternate;
+}
+
+/* LOGIN CARD */
+
+.card{
+position:relative;
+background:#020617;
+padding:40px;
+border-radius:12px;
+width:340px;
+box-shadow:0 20px 40px rgba(0,0,0,0.6);
+animation:fadeUp 1s ease;
+z-index:2;
+}
+
+/* TITLE */
+
+h2{
+text-align:center;
+margin-bottom:25px;
+color:#38bdf8;
+animation:fadeDown 1s ease;
+}
+
+/* LABEL */
+
+label{
+font-size:14px;
+color:#94a3b8;
+}
+
+/* INPUT */
+
+input{
+width:100%;
+padding:12px;
+margin:8px 0 18px 0;
+border:none;
+border-radius:6px;
+background:#000000;
+color:white;
+outline:none;
+transition:0.2s;
+}
+
+input:focus{
+box-shadow:0 0 0 2px #38bdf8;
+}
+
+/* BUTTON */
+
+button{
+width:100%;
+padding:12px;
+background:#2a61b9;
+border:none;
+border-radius:6px;
+color:rgb(22, 14, 14);
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#1d4ed8;
+transform:translateY(-3px);
+box-shadow:0 8px 20px rgba(0,0,0,0.5);
+}
+
+/* WELCOME TEXT */
+
+.welcome{
+text-align:center;
+margin-bottom:15px;
+color:#94a3b8;
+font-size:14px;
+animation:fadeIn 2s ease;
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeUp{
+from{
+opacity:0;
+transform:translateY(40px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+@keyframes fadeDown{
+from{
+opacity:0;
+transform:translateY(-30px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+@keyframes fadeIn{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+@keyframes moveGlow{
+from{transform:translate(0,0);}
+to{transform:translate(150px,150px);}
+}
+
+@keyframes moveGlow2{
+from{transform:translate(0,0);}
+to{transform:translate(-150px,-120px);}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h2>💰 Expense Tracker</h2>
+
+<p class="welcome">Welcome back! Please login to continue</p>
+
+<form method="POST">
+{% csrf_token %}
+
+<label for="username">Username</label>
+<input id="username" type="text" name="username" required>
+
+<label for="password">Password</label>
+<input id="password" type="password" name="password" required>
+
+<button type="submit">Login</button>
+
+</form>
+
+</div>
+
+</body>
+</html>

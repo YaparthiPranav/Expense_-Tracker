@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign Up</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+/* PAGE BACKGROUND */
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#0f172a;
+}
+
+/* CARD */
+
+.card{
+background:#020617;
+padding:35px;
+width:360px;
+border-radius:10px;
+box-shadow:0 15px 35px rgba(0,0,0,0.6);
+animation:fadeIn 0.5s ease;
+}
+
+/* ANIMATION */
+
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+/* TITLE */
+
+h2{
+text-align:center;
+margin-bottom:20px;
+color:#38bdf8;
+}
+
+/* LABEL */
+
+label{
+color:#94a3b8;
+font-size:14px;
+}
+
+/* INPUT */
+
+input{
+width:100%;
+padding:10px;
+margin:8px 0 15px;
+border-radius:6px;
+border:1px solid #1e293b;
+background:#000000;
+color:rgb(255, 243, 243);
+transition:0.2s;
+}
+
+input:focus{
+outline:none;
+border-color:#38bdf8;
+box-shadow:0 0 6px rgba(56,189,248,0.4);
+}
+
+/* BUTTON */
+
+button{
+width:100%;
+padding:11px;
+background:#2563eb;
+border:none;
+border-radius:6px;
+color:white;
+font-size:15px;
+cursor:pointer;
+transition:0.2s;
+}
+
+button:hover{
+background:#51b5f8;
+transform:translateY(-2px);
+}
+
+/* LOGIN LINK */
+
+.login-link{
+text-align:center;
+margin-top:15px;
+color:#94a3b8;
+}
+
+.login-link a{
+color:#38bdf8;
+text-decoration:none;
+}
+
+.login-link a:hover{
+text-decoration:underline;
+}
+
+
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h2>Create Account</h2>
+{% if messages %}
+{% for message in messages %}
+<div class="error">
+{{ message }}
+</div>
+{% endfor %}
+{% endif %}
+
+<form method="POST">
+
+{% csrf_token %}
+
+<label for="username">Username</label>
+<input id="username" type="text" name="username" required>
+
+<label for="password">Password</label>
+<input id="password" type="password" name="password" required>
+
+<label for="confirmpassword">Confirm Password</label>
+<input id="confirmpassword" type="password" name="confirmpassword" required>
+
+<button type="submit">Sign Up</button>
+
+</form>
+
+<p class="login-link">
+Already have an account?
+<a href="/login/">Login</a>
+</p>
+
+</div>
+
+</body>
+</html>
